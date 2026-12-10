@@ -11,9 +11,9 @@ cask "threadline@beta" do
   homepage "https://github.com/GangEunzzang/threadline"
 
   livecheck do
-    url "https://api.github.com/repos/GangEunzzang/threadline/releases"
+    url :url
     regex(/^v?(\d+(?:\.\d+)+(?:[.-][\w.]+)?)$/i)
-    strategy :json do |json, regex|
+    strategy :github_releases do |json, regex|
       json.map do |release|
         next if release["draft"]
 
