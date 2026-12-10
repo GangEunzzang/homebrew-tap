@@ -24,3 +24,5 @@ The two casks install the same app, so only one can be installed at a time. Thre
 - moves `threadline@beta` to the newest published release, prereleases included,
 
 downloading both DMGs to compute their sha256 and committing the change. It uses only this repository's `GITHUB_TOKEN`.
+
+`.github/workflows/audit.yml` runs `brew style` and `brew audit --online` on every push and pull request; the bump workflow starts it after each update.
