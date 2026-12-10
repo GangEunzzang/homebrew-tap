@@ -16,7 +16,7 @@ jobs:
       HOMEBREW_NO_AUTO_UPDATE: "1"
       HOMEBREW_GITHUB_API_TOKEN: ${{ github.token }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
 
       - name: Use this checkout as the tap
         run: |
@@ -24,6 +24,7 @@ jobs:
           mkdir -p "$taps"
           rm -rf "$taps/homebrew-tap"
           ln -s "$GITHUB_WORKSPACE" "$taps/homebrew-tap"
+          brew trust --tap gangeunzzang/tap
 
       - run: brew style Casks
       - run: brew audit --cask --online --tap gangeunzzang/tap

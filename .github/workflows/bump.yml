@@ -20,7 +20,7 @@ jobs:
       GH_TOKEN: ${{ github.token }}
       APP_REPO: GangEunzzang/threadline
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
 
       - name: Fetch releases
         run: gh api "repos/$APP_REPO/releases?per_page=100" > "$RUNNER_TEMP/releases.json"
