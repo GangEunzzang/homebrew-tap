@@ -1,0 +1,54 @@
+name: Bump casks
+
+on:
+  schedule:
+    - cron: "17 */6 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: bump-casks
+  cancel-in-progress: false
+
+jobs:
+  bump:
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+      APP_REPO: GangEunzzang/threadline
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Fetch releases
+        run: gh api "repos/$APP_REPO/releases?per_page=100" > "$RUNNER_TEMP/releases.json"
+
+      - name: Update casks
+        run: |
+          set -euo pipefail
+          changed=()
+          for entry in "threadline:stable" "threadline@beta:beta"; do
+            cask="${entry%%:*}"
+            track="${entry##*:}"
+            file="Casks/$cask.rb"
+            tag="$(python3 .github/scripts/bump-cask.py pick "$file" "$track" "$RUNNER_TEMP/releases.json")"
+            if [ -z "$tag" ]; then
+              echo "$cask is up to date"
+              continue
+            fi
+            dir="$RUNNER_TEMP/dmg/$tag"
+            mkdir -p "$dir"
+            gh release download "$tag" -R "$APP_REPO" -p "*.dmg" -D "$dir" --clobber
+            python3 .github/scripts/bump-cask.py write "$file" "$tag" "$dir"
+            echo "$cask -> ${tag#v}"
+            changed+=("$cask ${tag#v}")
+          done
+          if [ "${#changed[@]}" -eq 0 ]; then
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add Casks
+          git commit -m "Update $(printf '%s, ' "${changed[@]}" | sed 's/, $//')"
+          git push
