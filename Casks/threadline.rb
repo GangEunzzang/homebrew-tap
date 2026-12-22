@@ -1,9 +1,9 @@
 cask "threadline" do
   arch arm: "aarch64", intel: "x64"
 
-  version "0.1.1"
-  sha256 arm:   "a6423db15484c4828eb69372e59cbee5d4e7ce7cd7786f0d5d01bde573a9bd7a",
-         intel: "ce0aad033f6064c149218f2e3f3c882a0f30bd944fb9641ba131648bcbf207c2"
+  version "0.1.2"
+  sha256 arm:   "193f748fcd340880849aae5209447196cb21175c5d1fc5f06cadab0631acda77",
+         intel: "2282ee140673a5273260f8bab7182ec4340742d0f0792ec7af41cbc8ea4e9754"
 
   url "https://github.com/GangEunzzang/threadline/releases/download/v#{version}/Threadline_#{version}_#{arch}.dmg"
   name "Threadline"
